@@ -43,4 +43,11 @@ public class ServiceHardware extends LayananService{
     public void prosesService() {
         System.out.println("-> Info Proses: Membongkar baut dan mengganti sparepart" + this.jenisSparepart);
     }
+    
+    @Override
+public String getInfoTeks() {
+    double totalBiaya = getBiayaDasar() + this.biayaSparepart;
+    return String.format("[HARDWARE] Pelanggan: %s | Tipe HP: %s | Part: %s | Total: Rp%,.2f",
+                         getNamaPelanggan(), getTipeHp(), this.jenisSparepart, totalBiaya);
+}
 }

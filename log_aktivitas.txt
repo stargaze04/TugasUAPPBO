@@ -3,3 +3,19 @@ Tambah Nota: Pelanggan rah (asus)
 Tambah Teknisi: t01 - Suki
 Transaksi Association: Teknisi Suki menangani rah
 Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Tambah Nota: Pelanggan Bintang (iPhone 12)
+Tambah Nota: Pelanggan Bintang (Poco X3 Pro)
+Tambah Nota: Pelanggan Bintang (Max Pro M1)
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat
+Serialization: Menyimpan data objek ke data_konter.dat

@@ -57,4 +57,6 @@ public abstract class LayananService implements BisaDites, Serializable {
     public void jalankanDiagnostik() {
         System.out.println("-> [DIAGNOSTIK SISTEM] Mengecek kelayakan fungsi HP " + this.tipeHp);
     }
+    
+    public abstract String getInfoTeks();
 }

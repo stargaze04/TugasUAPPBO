@@ -33,4 +33,10 @@ public class ServicePembersihan extends LayananService {
     public void prosesService() {
         System.out.println("-> Info Proses: Membersihkan " + this.areaPembersihan + " menggunakan cairan khusus dan sikat anti-statis.");
     }
+    
+    @Override
+public String getInfoTeks() {
+    return String.format("[PEMBERSIHAN] Pelanggan: %s | Tipe HP: %s | Area: %s | Total: Rp%,.2f",
+                         getNamaPelanggan(), getTipeHp(), this.areaPembersihan, getBiayaDasar());
+}
 }

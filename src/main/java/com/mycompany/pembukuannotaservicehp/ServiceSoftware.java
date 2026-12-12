@@ -30,4 +30,10 @@ public class ServiceSoftware extends LayananService{
     public void prosesService() {
         System.out.println("-> Info Proses: Menginstal ulang firmware dan melakukan Flashing" + this.jenisTindakan);
     }
+    
+    @Override
+public String getInfoTeks() {
+    return String.format("[SOFTWARE] Pelanggan: %s | Tipe HP: %s | Tindakan: %s | Total: Rp%,.2f",
+                         getNamaPelanggan(), getTipeHp(), this.jenisTindakan, getBiayaDasar());
+}
 }

@@ -150,4 +150,46 @@ public class KonterService {
             System.out.println("Gagal memuat data objek: " + e.getMessage());
         }
     }
+    
+    public String getNamaKonter() {
+        return this.namaKonter;
+    }
+
+    public int getJumlahNota() {
+        return this.daftarNota.size();
+    }
+
+    public int getJumlahTeknisi() {
+        return this.daftarTeknisi.size();
+    }
+
+    public String getSemuaNotaTeks() {
+        if (this.daftarNota.isEmpty()) {
+            return "Belum ada catatan nota service yang tersimpan.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < this.daftarNota.size(); i++) {
+            LayananService nota = this.daftarNota.get(i);
+            sb.append(i + 1).append(". ").append(nota.getInfoTeks()).append("\n");
+        }
+        return sb.toString();
+    }
+
+    public String cariNotaLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaNotaTeks();
+        }
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+        for (LayananService nota : this.daftarNota) {
+            if (nota.getNamaPelanggan().toLowerCase().contains(kataKunci.trim().toLowerCase()) ||
+                nota.getTipeHp().toLowerCase().contains(kataKunci.trim().toLowerCase())) {
+                sb.append(nomor++).append(". ").append(nota.getInfoTeks()).append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ada nota yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
 }

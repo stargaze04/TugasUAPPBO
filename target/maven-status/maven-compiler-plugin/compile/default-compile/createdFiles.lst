@@ -7,5 +7,6 @@ com\mycompany\pembukuannotaservicehp\SistemKasir.class
 com\mycompany\pembukuannotaservicehp\KonterService.class
 com\mycompany\pembukuannotaservicehp\TransaksiService.class
 com\mycompany\pembukuannotaservicehp\LayananService.class
+com\mycompany\pembukuannotaservicehp\Launcher.class
 com\mycompany\pembukuannotaservicehp\PembukuanNotaServiceHP.class
 com\mycompany\pembukuannotaservicehp\Teknisi.class
