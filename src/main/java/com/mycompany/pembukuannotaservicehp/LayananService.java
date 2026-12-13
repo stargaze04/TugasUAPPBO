@@ -3,23 +3,26 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.pembukuannotaservicehp;
-   import java.io.Serializable;
+   import java.time.LocalDate;
 /**
  *
  * @author Bintang
  */
-public abstract class LayananService implements BisaDites, Serializable {
-    private static final long serialVersionUID = 1L;
+public abstract class LayananService implements BisaDites {
     private String namaPelanggan;
     private String tipeHp;
     private double biayaDasar;
-    
+    private String nomorHp = "-";
+    private LocalDate tanggalMasuk = LocalDate.now();
+    private String catatanKeluhan = "-";
+    private boolean prioritas = false;
+
     public static int totalNotaDibuat = 0;
 
-    public LayananService(String namaPelanggan, String tipeHp, double biayaDasar) throws IllegalArgumentException {
+    public LayananService(String namaPelanggan, String tipeHp, double biayaDasar) {
         this.namaPelanggan = namaPelanggan;
         this.tipeHp = tipeHp;
-        setBiayaDasar(biayaDasar);
+        this.biayaDasar = biayaDasar;
         totalNotaDibuat++;
     }
 
@@ -43,20 +46,67 @@ public abstract class LayananService implements BisaDites, Serializable {
         return this.biayaDasar;
     }
 
-    public void setBiayaDasar(double biayaDasar) throws IllegalArgumentException {
-        if (biayaDasar < 0) {
-            throw new IllegalArgumentException("Biaya dasar tidak boleh bernilai negatif!");
+    public void setBiayaDasar(double biayaDasar) {
+        if (biayaDasar >= 0) {
+            this.biayaDasar = biayaDasar;
         }
-        this.biayaDasar = biayaDasar;
+    }
+
+    public String getNomorHp() {
+        return this.nomorHp;
+    }
+
+    public void setNomorHp(String nomorHp) {
+        this.nomorHp = nomorHp;
+    }
+
+    public LocalDate getTanggalMasuk() {
+        return this.tanggalMasuk;
+    }
+
+    public void setTanggalMasuk(LocalDate tanggalMasuk) {
+        this.tanggalMasuk = tanggalMasuk;
+    }
+
+    public String getCatatanKeluhan() {
+        return (catatanKeluhan == null || catatanKeluhan.isBlank()) ? "-" : catatanKeluhan;
+    }
+
+    public void setCatatanKeluhan(String catatanKeluhan) {
+        this.catatanKeluhan = catatanKeluhan;
+    }
+
+    public boolean isPrioritas() {
+        return this.prioritas;
+    }
+
+    public void setPrioritas(boolean prioritas) {
+        this.prioritas = prioritas;
     }
 
     public abstract void cetakNota();
     public abstract void prosesService();
 
+    public String getInfoTeks() {
+        return "Pelanggan: " + namaPelanggan + " | Tipe HP: " + tipeHp + " | Biaya: Rp" + String.format("%,.2f", biayaDasar);
+    }
+
+    public String getRingkasanList() {
+        String tagPrioritas = prioritas ? " [EXPRESS]" : "";
+        return String.format("%s (%s) - %s | %s%s",
+                namaPelanggan, tipeHp, nomorHp, getInfoTeks(), tagPrioritas);
+    }
+
+    public String getDetailLengkap() {
+        return getInfoTeks()
+                + "\nNo. HP       : " + nomorHp
+                + "\nTanggal Masuk: " + tanggalMasuk
+                + "\nStatus       : " + (prioritas ? "Service Express (Prioritas)" : "Reguler")
+                + "\nKeluhan      : " + getCatatanKeluhan();
+    }
+
     @Override
     public void jalankanDiagnostik() {
         System.out.println("-> [DIAGNOSTIK SISTEM] Mengecek kelayakan fungsi HP " + this.tipeHp);
     }
-    
-    public abstract String getInfoTeks();
 }

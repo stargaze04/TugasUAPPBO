@@ -19,3 +19,6 @@ Serialization: Menyimpan data objek ke data_konter.dat
 Serialization: Menyimpan data objek ke data_konter.dat
 Serialization: Menyimpan data objek ke data_konter.dat
 Serialization: Menyimpan data objek ke data_konter.dat
+Tambah Nota: Pelanggan Febiola (Vivo)
+Tambah Nota: Pelanggan Adhan (Samsung)
+Tambah Nota: Pelanggan Bintang (iPhone)
