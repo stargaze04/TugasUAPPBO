@@ -6,7 +6,7 @@
 <BorderPane prefWidth="920" prefHeight="620"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.pembukuannotaservicehp.DashboardServiceController">
+            fx:controller="com.mycompany.pembukuannotaservicehp.controller.DashboardServiceController">
 
     <fx:define>
         <ToggleGroup fx:id="tgJenisLayanan"/>
@@ -37,7 +37,7 @@
                     <padding>
                         <Insets top="5" right="10" bottom="5" left="5"/>
                     </padding>
-                    <Label text="Form Input Nota Service (FXML)"
+                    <Label text="Form Input Nota Service (MVC)"
                            style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
 
                     <Label text="Jenis Layanan:"/>
@@ -121,7 +121,7 @@
             </ScrollPane>
 
             <VBox spacing="10" HBox.hgrow="ALWAYS">
-                <Label text="Daftar Pembukuan Nota (Klik Ganda = Detail | Klik Kanan = Info)"
+                <Label text="Daftar Pembukuan Nota (Klik Ganda = Detail)"
                        style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
 
                 <TextField fx:id="tfCariNota" promptText="Live Search nama pelanggan..."
